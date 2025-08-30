@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Biblioteca • UI para Funções JS</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <!-- Carrega os arquivos JS existentes do projeto.
+       Observação: Estes arquivos usam CommonJS (require/module.exports) e alguns usam fs/prompt-sync,
+       então podem depender de um ambiente Node/bundling para funcionar no navegador. -->
+  <script src="./BibliotecaJS/BibliotecaJS/funcoes/listarLivros.js"></script>
+  <script src="./BibliotecaJS/BibliotecaJS/funcoes/calcularTotal.js"></script>
+  <script src="./BibliotecaJS/BibliotecaJS/funcoes/gerarRelatorio.js"></script>
+  <script src="./BibliotecaJS/BibliotecaJS/funcoes/cadastrarLivros.js"></script>
+  <script src="./BibliotecaJS/BibliotecaJS/funcoes/excluirLivros.js"></script>
+  <!-- main.js foi pensado para terminal; não é incluído aqui por padrão -->
+</head>
+<body>
+  <header class="topbar">
+    <h1>Biblioteca</h1>
+    <p class="subtitle">Interface HTML/CSS para chamar as funções já existentes em JS</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Cadastro de livros</h2>
+      <p>Usa <code>cadastrarLivros(biblioteca)</code> (entrada via prompt).</p>
+      <button class="btn primary" onclick="if(typeof cadastrarLivros==='function'){cadastrarLivros(window.biblioteca);}">Cadastrar livro</button>
+      <p class="hint">Dica: abra o Console do navegador (F12) para ver mensagens/erros das funções.</p>
+    </section>
+
+    <section class="card">
+      <h2>Listar livros</h2>
+      <p>Usa <code>listarLivros(biblioteca)</code> (saída no console).</p>
+      <button class="btn" onclick="if(typeof listarLivros==='function'){listarLivros(window.biblioteca);}">Listar no console</button>
+      <div class="output" id="listaOutput" aria-live="polite">
+        <em>A listagem é feita no console segundo a função original.</em>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Calcular total</h2>
+      <p>Usa <code>calcularTotal(biblioteca)</code> (saída no console).</p>
+      <button class="btn" onclick="if(typeof calcularTotal==='function'){calcularTotal(window.biblioteca);}">Calcular total</button>
+      <div class="output"><em>Veja o total no console.</em></div>
+    </section>
+
+    <section class="card">
+      <h2>Gerar relatório</h2>
+      <p>Usa <code>gerarRelatorio(biblioteca)</code> (saída no console).</p>
+      <button class="btn" onclick="if(typeof gerarRelatorio==='function'){gerarRelatorio(window.biblioteca);}">Gerar relatório</button>
+      <div class="output"><em>Relatório impresso no console.</em></div>
+    </section>
+
+    <section class="card">
+      <h2>Excluir livro</h2>
+      <p>Usa <code>excluirLivro(biblioteca)</code> (entrada via prompt).</p>
+      <button class="btn danger" onclick="if(typeof excluirLivro==='function'){excluirLivro(window.biblioteca);}">Excluir por índice</button>
+      <p class="hint">A função original solicita o índice via prompt.</p>
+    </section>
+
+    <section class="card note">
+      <h2>Observações importantes</h2>
+      <ul>
+        <li>As funções <code>cadastrarLivros</code> e <code>excluirLivro</code> usam <strong>prompt-sync</strong> (terminal), e <code>armazenamento.js</code> usa <strong>fs</strong>. Em um navegador, isso não existe por padrão.</li>
+        <li>Este HTML não altera a lógica: apenas chama as funções existentes. Para funcionar no navegador, será necessário empacotar/adaptar o código CommonJS (ex.: Browserify/Webpack) e/ou criar camadas de entrada/saída para DOM em vez de terminal/arquivo.</li>
+        <li>Enquanto isso, abra o <strong>Console</strong> do navegador para ver as saídas das funções que imprimem com <code>console.log</code>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Feito para uso com o seu projeto existente, sem novas funcionalidades.</small>
+  </footer>
+
+  <!-- Define (sem lógica extra) o contêiner global esperado pelas funções -->
+  <script>
+    // Não adiciona funcionalidades: apenas garante a existência da variável que as funções esperam.
+    // Você pode substituir por seu carregamento real (armazenamento/carregarBiblioteca) quando adaptar para o navegador.
+    window.biblioteca = window.biblioteca || [];
+  </script>
+</body>
+</html>
